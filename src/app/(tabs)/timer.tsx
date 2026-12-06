@@ -1,16 +1,8 @@
-import { Stopwatch } from "@/components/timer/Stopwatch";
-import { useTimerHistory } from "@/context/TimerHistoryContext";
+import { IntervalTimer } from "@/components/timer/IntervalTimer";
 
 export default function Timer() {
-  const { intervalsHistory, setIntervalsHistory } = useTimerHistory();
-
-  // TODO: remove props drilling from IntervalTimer and use context instead
-
   return (
-    // <IntervalTimer
-    //   intervalsHistory={intervalsHistory}
-    //   setIntervalsHistory={setIntervalsHistory}
-    // />
-    <Stopwatch />
+    <IntervalTimer />
+    // <Stopwatch />
   );
 }

@@ -1,5 +1,7 @@
 import { Colors, Spacing } from "@/constants/theme";
-import { IntervalHistoryItem } from "@/context/TimerHistoryContext";
+import {
+  useTimerHistory
+} from "@/context/TimerHistoryContext";
 import { router } from "expo-router";
 import React, { useEffect, useRef } from "react";
 import { Animated, ScrollViewInstance, StyleSheet, View } from "react-native";
@@ -8,17 +10,9 @@ import { PrimaryButton } from "../ui/PrimaryButton";
 import { ScreenContainer } from "../ui/ScreenContainer";
 import { Title } from "../ui/Title";
 
-type IntervalTimerProps = {
-  intervalsHistory: IntervalHistoryItem[];
-  setIntervalsHistory: React.Dispatch<
-    React.SetStateAction<IntervalHistoryItem[]>
-  >;
-};
+export function IntervalTimer() {
+  const { intervalsHistory, setIntervalsHistory } = useTimerHistory();
 
-export function IntervalTimer({
-  intervalsHistory,
-  setIntervalsHistory,
-}: IntervalTimerProps) {
   const [timer, setTimer] = React.useState<number>(0);
   const [timerStarted, setTimerStarted] = React.useState<boolean>(false);
   const [intervals, setIntervals] = React.useState<number[]>([]);
