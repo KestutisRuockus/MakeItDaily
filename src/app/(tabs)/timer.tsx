@@ -1,8 +1,9 @@
-import { IntervalTimer } from "@/components/timer/IntervalTimer";
+import { Countdown } from "@/components/timer/Countdown";
 
 export default function Timer() {
   return (
-    <IntervalTimer />
+    // <IntervalTimer />
     // <Stopwatch />
+    <Countdown />
   );
 }
