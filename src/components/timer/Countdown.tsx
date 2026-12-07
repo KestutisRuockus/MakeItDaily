@@ -1,15 +1,19 @@
 import { Spacing } from "@/constants/theme";
 import React, { useEffect } from "react";
-import { StyleSheet, View } from "react-native";
-import { FormattedTime } from "../ui/FormattedTime";
+import { Keyboard, StyleSheet, View } from "react-native";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { ScreenContainer } from "../ui/ScreenContainer";
 import { Title } from "../ui/Title";
+import { CountdownTimeInput } from "./CountdownTimeInput";
 
 export function Countdown() {
-  const [timer, setTimer] = React.useState<number>(2000);
+  const [timer, setTimer] = React.useState<number>(0);
   const [timerStopped, setTimerStopped] = React.useState<boolean>(true);
-  const [initialTime, setInitialTime] = React.useState<number>(2000);
+  const [initialTime, setInitialTime] = React.useState<number>(0);
+
+  const [hours, setHours] = React.useState("00");
+  const [minutes, setMinutes] = React.useState("00");
+  const [seconds, setSeconds] = React.useState("00");
 
   useEffect(() => {
     if (!timerStopped) {
@@ -19,6 +23,7 @@ export function Countdown() {
         const remainingTime = Math.max(0, endTime - Date.now());
 
         setTimer(remainingTime);
+        updateInputTime(remainingTime);
 
         if (remainingTime === 0) {
           setTimerStopped(true);
@@ -29,12 +34,48 @@ export function Countdown() {
     }
   }, [timerStopped]);
 
-  const toggleTimer = () => {
-    setTimerStopped(!timerStopped);
+  const updateTime = (
+    newHours: string,
+    newMinutes: string,
+    newSeconds: string,
+  ) => {
+    const totalMilliseconds =
+      (Number(newHours) * 3600 + Number(newMinutes) * 60 + Number(newSeconds)) *
+      1000;
+
+    setHours(newHours);
+    setMinutes(newMinutes);
+    setSeconds(newSeconds);
+
+    setInitialTime(totalMilliseconds);
+    setTimer(totalMilliseconds);
+  };
+
+  const updateInputTime = (milliseconds: number) => {
+    const totalSeconds = Math.ceil(milliseconds / 1000);
+
+    const newHours = Math.floor(totalSeconds / 3600);
+    const newMinutes = Math.floor((totalSeconds % 3600) / 60);
+    const newSeconds = totalSeconds % 60;
+
+    setHours(String(newHours).padStart(2, "0"));
+    setMinutes(String(newMinutes).padStart(2, "0"));
+    setSeconds(String(newSeconds).padStart(2, "0"));
+  };
+
+  const startTimer = () => {
+    Keyboard.dismiss();
+    setTimerStopped(false);
+  };
+
+  const pauseTimer = () => {
+    Keyboard.dismiss();
+    setTimerStopped(true);
   };
 
   const resetTimer = () => {
     setTimer(initialTime);
+    updateInputTime(initialTime);
     setTimerStopped(true);
   };
 
@@ -45,15 +86,26 @@ export function Countdown() {
   return (
     <ScreenContainer>
       <Title>Countdown</Title>
+
       <View style={styles.countdownContainer}>
-        <View style={styles.timer}>
-          <FormattedTime time={timer} large />
-        </View>
+        <CountdownTimeInput
+          hours={hours}
+          minutes={minutes}
+          seconds={seconds}
+          onHoursChange={(value) => updateTime(value, minutes, seconds)}
+          onMinutesChange={(value) => updateTime(hours, value, seconds)}
+          onSecondsChange={(value) => updateTime(hours, minutes, value)}
+          editable={timerStopped}
+        />
 
         <View style={styles.centerBtns}>
-          {canStart && <PrimaryButton onPress={toggleTimer} text="Start" />}
+          <PrimaryButton
+            onPress={startTimer}
+            text="Start"
+            disabled={timer === 0 || !timerStopped}
+          />
 
-          {canPause && <PrimaryButton onPress={toggleTimer} text="Pause" />}
+          {canPause && <PrimaryButton onPress={pauseTimer} text="Pause" />}
 
           {canReset && <PrimaryButton onPress={resetTimer} text="Reset" />}
         </View>
@@ -72,7 +124,6 @@ const styles = StyleSheet.create({
     maxHeight: "60%",
     width: "100%",
   },
-  timer: {},
   centerBtns: {
     justifyContent: "center",
     flexDirection: "row",
