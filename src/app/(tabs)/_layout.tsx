@@ -17,6 +17,10 @@ export default function TabLayout() {
         <NativeTabs.Trigger.Icon sf="timer" md="timer" />
         <NativeTabs.Trigger.Label>Timer</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="overview">
+        <NativeTabs.Trigger.Icon sf="square.grid.2x2.fill" md="dashboard" />
+        <NativeTabs.Trigger.Label>Overview</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
