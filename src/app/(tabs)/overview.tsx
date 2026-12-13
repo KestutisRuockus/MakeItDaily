@@ -1,31 +1,35 @@
+import OverviewCard from "@/components/overview/OverviewCard";
 import { ScreenContainer } from "@/components/ui/ScreenContainer";
 import { Title } from "@/components/ui/Title";
-import { Colors, Spacing } from "@/constants/theme";
-import { useRouter } from "expo-router";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Spacing } from "@/constants/theme";
+import { ScrollView, StyleSheet } from "react-native";
 
 export default function Overview() {
-  const router = useRouter();
   return (
     <ScreenContainer>
       <Title>Overview</Title>
-      <Pressable
-        onPress={() => router.push("/intervals-history")}
-        style={styles.card}
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.container}
       >
-        <Text style={styles.cardText}>Intervals history</Text>
-      </Pressable>
+        <OverviewCard
+          title="Intervals history"
+          icon="repeat"
+          description="View your previous intervals"
+          pathname="/intervals-history"
+        />
+      </ScrollView>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: Colors.surface,
-    padding: Spacing.three,
-    borderRadius: Spacing.two,
+  scrollView: {
+    flex: 1,
+    width: "100%",
   },
-  cardText: {
-    color: Colors.textPrimary,
+  container: {
+    padding: Spacing.six,
+    gap: Spacing.three,
   },
 });
