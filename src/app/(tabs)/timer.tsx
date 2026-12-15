@@ -3,13 +3,19 @@ import { IntervalTimer } from "@/components/timer/IntervalTimer";
 import { Stopwatch } from "@/components/timer/Stopwatch";
 import { Colors, FontSize, Spacing } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
+import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Timer() {
+  const { screen } = useLocalSearchParams<{
+    screen?: "stopwatch" | "intervals" | "countdown";
+  }>();
+
   const [selectedScreen, setSelectedScreen] = useState<
     "stopwatch" | "intervals" | "countdown"
-  >("stopwatch");
+  >(screen ?? "stopwatch");
+
   const isStopwatch = selectedScreen === "stopwatch";
   const isIntervals = selectedScreen === "intervals";
   const isCountdown = selectedScreen === "countdown";

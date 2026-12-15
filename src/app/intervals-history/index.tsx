@@ -26,8 +26,13 @@ export default function IntervalsHistory() {
             message={
               "No intervals history yet. Start a timer to create some history!"
             }
-            buttonText={"Open Timer"}
-            onPress={() => router.push("/(tabs)/timer")}
+            buttonText={"Open Intervals"}
+            onPress={() =>
+              router.push({
+                pathname: "/(tabs)/timer",
+                params: { screen: "intervals" },
+              })
+            }
           />
         ) : (
           <FlatList

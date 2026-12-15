@@ -25,8 +25,13 @@ export default function StopwatchHistory() {
         {stopwatchHistory.length === 0 ? (
           <EmptyState
             message="No intervals history yet. Start a timer to create some history!"
-            buttonText="Open Timer"
-            onPress={() => router.push("/(tabs)/timer")}
+            buttonText="Open Stopwatch"
+            onPress={() =>
+              router.push({
+                pathname: "/(tabs)/timer",
+                params: { screen: "stopwatch" },
+              })
+            }
           />
         ) : (
           <FlatList
