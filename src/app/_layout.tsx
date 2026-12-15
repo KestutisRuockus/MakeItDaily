@@ -20,6 +20,19 @@ export default function RootLayout() {
             },
           }}
         />
+        <Stack.Screen
+          name="stopwatch-history"
+          options={{
+            title: "Stopwatch History",
+            headerStyle: {
+              backgroundColor: Colors.background,
+            },
+            headerTintColor: Colors.accent,
+            headerTitleStyle: {
+              color: Colors.accent,
+            },
+          }}
+        />
       </Stack>
     </IntervalsHistoryProvider>
   );

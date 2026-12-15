@@ -18,6 +18,12 @@ export default function Overview() {
           description="View your previous intervals"
           pathname="/intervals-history"
         />
+        <OverviewCard
+          title="Stopwatch history"
+          icon="hourglass"
+          description="View your previous stopwatch sessions"
+          pathname="/stopwatch-history"
+        />
       </ScrollView>
     </ScreenContainer>
   );

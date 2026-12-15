@@ -1,7 +1,5 @@
 import { Colors, Spacing } from "@/constants/theme";
-import {
-  useTimerHistory
-} from "@/context/TimerHistoryContext";
+import { useTimerHistory } from "@/context/TimerHistoryContext";
 import { router } from "expo-router";
 import React, { useEffect, useRef } from "react";
 import { Animated, ScrollViewInstance, StyleSheet, View } from "react-native";
@@ -45,7 +43,7 @@ export function IntervalTimer() {
           id: now.getTime().toString(),
           intervals: [...intervals],
           overallTime: overallTimeAtLastInterval,
-          date: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}.${String(now.getMinutes()).padStart(2, "0")}`,
+          date: now.toISOString(),
         },
       ]);
     }

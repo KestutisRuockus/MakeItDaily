@@ -1,5 +1,5 @@
 import IntervalCard from "@/components/IntervalCard";
-import { PrimaryButton } from "@/components/ui/PrimaryButton";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { ScreenContainer } from "@/components/ui/ScreenContainer";
 import {
   BottomTabInset,
@@ -10,25 +10,25 @@ import {
 import { useTimerHistory } from "@/context/TimerHistoryContext";
 import { useRouter } from "expo-router";
 
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
 
 export default function IntervalsHistory() {
   const { intervalsHistory } = useTimerHistory();
   const router = useRouter();
 
+  console.log("intervalsHistory", intervalsHistory);
+
   return (
     <ScreenContainer>
       <View style={styles.content}>
         {intervalsHistory.length === 0 ? (
-          <>
-            <Text style={styles.bodyText}>
-              No intervals history yet. Start a timer to create some history!
-            </Text>
-            <PrimaryButton
-              text={"Open Timer"}
-              onPress={() => router.push("/(tabs)/timer")}
-            />
-          </>
+          <EmptyState
+            message={
+              "No intervals history yet. Start a timer to create some history!"
+            }
+            buttonText={"Open Timer"}
+            onPress={() => router.push("/(tabs)/timer")}
+          />
         ) : (
           <FlatList
             contentContainerStyle={styles.list}

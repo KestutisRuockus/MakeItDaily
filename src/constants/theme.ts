@@ -15,6 +15,8 @@ export const Colors = {
   textSecondary: "#B0B3BC",
   textAccent: "#27282A",
   border: "#45464A",
+  error: "#FF4D4F",
+  success: "#52C41A",
 } as const;
 
 export type ThemeColor = keyof typeof Colors;

@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
     padding: Spacing.two,
     backgroundColor: Colors.accent,
     borderRadius: 8,
+    alignSelf: "center",
   },
   disabled: {
     opacity: 0.2,

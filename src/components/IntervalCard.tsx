@@ -1,5 +1,6 @@
 import { Colors, Spacing } from "@/constants/theme";
 import { IntervalHistoryItem } from "@/context/TimerHistoryContext";
+import { formatDate } from "@/utils/formatDate";
 import { formatTime } from "@/utils/formatTime";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -21,7 +22,9 @@ export default function IntervalCard({ item }: IntervalCardProps) {
       }
     >
       <View style={styles.heading}>
-        <Text style={styles.headingText}>{item.date}</Text>
+        <Text style={styles.headingText}>
+          {formatDate(new Date(item.date))}
+        </Text>
         <Text style={styles.headingText}>
           {item.intervals.length} intervals
         </Text>
