@@ -1,3 +1,6 @@
+import ActivitySelector, {
+  Activity,
+} from "@/components/timer/ActivitySelector";
 import { Countdown } from "@/components/timer/Countdown";
 import { IntervalTimer } from "@/components/timer/IntervalTimer";
 import { Stopwatch } from "@/components/timer/Stopwatch";
@@ -16,12 +19,19 @@ export default function Timer() {
     "stopwatch" | "intervals" | "countdown"
   >(screen ?? "stopwatch");
 
+  const [selectedActivity, setSelectedActivity] = useState<Activity>("walking");
+
   const isStopwatch = selectedScreen === "stopwatch";
   const isIntervals = selectedScreen === "intervals";
   const isCountdown = selectedScreen === "countdown";
   return (
     <View style={styles.container}>
       <View style={styles.tabContainer}>
+        <ActivitySelector
+          selectedActivity={selectedActivity}
+          onSelect={setSelectedActivity}
+        />
+
         <Pressable
           style={[styles.tab, isStopwatch && styles.activeTab]}
           onPress={() => setSelectedScreen("stopwatch")}

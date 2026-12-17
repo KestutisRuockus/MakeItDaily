@@ -19,6 +19,14 @@ export const Colors = {
   success: "#52C41A",
 } as const;
 
+export const ActivityColors = {
+  walking: "#4CAF79",
+  running: "#E99A45",
+  cycling: "#5598D5",
+  swimming: "#40B8B0",
+  other: "#999999",
+};
+
 export type ThemeColor = keyof typeof Colors;
 
 export const Fonts = Platform.select({
