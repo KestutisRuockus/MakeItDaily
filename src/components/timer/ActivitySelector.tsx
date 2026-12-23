@@ -9,11 +9,13 @@ export type Activity = "walking" | "running" | "cycling" | "swimming" | "other";
 type Props = {
   selectedActivity: Activity;
   onSelect: (activity: Activity) => void;
+  disabled?: boolean;
 };
 
 export default function ActivitySelector({
   selectedActivity,
   onSelect,
+  disabled = false,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -30,6 +32,7 @@ export default function ActivitySelector({
       <Pressable
         style={[styles.iconContainer, { backgroundColor: iconBackgroundColor }]}
         onPress={() => setIsOpen((prev) => !prev)}
+        disabled={disabled}
       >
         <Ionicons
           name={activity?.icon ?? "help-circle-outline"}
@@ -69,6 +72,7 @@ const styles = StyleSheet.create({
   container: {
     position: "relative",
     zIndex: 10,
+    flex: 1,
   },
   dropdown: {
     position: "absolute",

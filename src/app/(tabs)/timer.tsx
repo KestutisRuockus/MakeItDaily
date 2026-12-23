@@ -27,10 +27,13 @@ export default function Timer() {
   return (
     <View style={styles.container}>
       <View style={styles.tabContainer}>
-        <ActivitySelector
-          selectedActivity={selectedActivity}
-          onSelect={setSelectedActivity}
-        />
+        <View style={{ opacity: isCountdown ? 0.2 : 1 }}>
+          <ActivitySelector
+            selectedActivity={selectedActivity}
+            onSelect={setSelectedActivity}
+            disabled={isCountdown}
+          />
+        </View>
 
         <Pressable
           style={[styles.tab, isStopwatch && styles.activeTab]}
