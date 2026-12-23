@@ -1,6 +1,6 @@
-import { Spacing } from "@/constants/theme";
+import { Colors, Spacing } from "@/constants/theme";
 import React, { useEffect } from "react";
-import { Keyboard, StyleSheet, View } from "react-native";
+import { Keyboard, StyleSheet, Text, View } from "react-native";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { ScreenContainer } from "../ui/ScreenContainer";
 import { Title } from "../ui/Title";
@@ -79,9 +79,9 @@ export function Countdown() {
     setTimerStopped(true);
   };
 
-  const canStart = timer > 0 && timerStopped;
   const canPause = timer > 0 && !timerStopped;
   const canReset = timer !== initialTime && timerStopped;
+  const hasTime = timer > 0;
 
   return (
     <ScreenContainer>
@@ -97,12 +97,16 @@ export function Countdown() {
           onSecondsChange={(value) => updateTime(hours, minutes, value)}
           editable={timerStopped}
         />
-
+        {!hasTime && (
+          <Text style={styles.messageText}>
+            Set a time to start the countdown.
+          </Text>
+        )}
         <View style={styles.centerBtns}>
           <PrimaryButton
             onPress={startTimer}
             text="Start"
-            disabled={timer === 0 || !timerStopped}
+            disabled={!hasTime || !timerStopped}
           />
 
           {canPause && <PrimaryButton onPress={pauseTimer} text="Pause" />}
@@ -128,5 +132,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     flexDirection: "row",
     gap: Spacing.three,
+  },
+  messageText: {
+    color: Colors.textSecondary,
   },
 });
