@@ -1,7 +1,9 @@
 import { FormattedTime } from "@/components/ui/FormattedTime";
 import { ScrollContainer } from "@/components/ui/ScrollContainer";
+import { getActivity } from "@/constants/activities";
 import { Colors, Spacing } from "@/constants/theme";
 import { useTimerHistory } from "@/context/TimerHistoryContext";
+import { Ionicons } from "@expo/vector-icons";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,7 +13,12 @@ export default function IntervalDetails() {
   const { intervalsHistory, setIntervalsHistory } = useTimerHistory();
 
   const item = intervalsHistory.find((item) => item.id === id);
+  const activity = item ? getActivity(item.activity) : undefined;
   const router = useRouter();
+
+  const activityBackgroundColor = activity
+    ? `${activity.color}30`
+    : Colors.background;
 
   const deleteInterval = () => {
     const filteredHistory = intervalsHistory.filter((item) => item.id !== id);
@@ -51,7 +58,25 @@ export default function IntervalDetails() {
           },
         }}
       />
-      <SafeAreaView style={{ flex: 1, backgroundColor: Colors.background }}>
+      {item && (
+        <View
+          style={[
+            styles.activityTitle,
+            { backgroundColor: activityBackgroundColor },
+          ]}
+        >
+          <Ionicons
+            name={activity?.icon ?? "help-circle-outline"}
+            size={28}
+            color={activity?.color ?? Colors.textSecondary}
+          />
+          <Text style={styles.activityName}>{activity?.name ?? "Unknown"}</Text>
+        </View>
+      )}
+      <SafeAreaView
+        style={{ flex: 1, backgroundColor: Colors.background }}
+        edges={["bottom"]}
+      >
         <ScrollContainer>
           {item?.intervals.map((interval, index) => (
             <FormattedTime
@@ -95,9 +120,21 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     width: "100%",
     alignItems: "center",
+    // marginBottom: Spacing.six,
   },
   buttonText: {
     color: Colors.textAccent,
+    fontWeight: "600",
+  },
+  activityTitle: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: Spacing.two,
+    paddingVertical: Spacing.one,
+  },
+  activityName: {
+    fontSize: 18,
     fontWeight: "600",
   },
 });
