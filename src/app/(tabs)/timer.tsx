@@ -19,7 +19,7 @@ export default function Timer() {
     "stopwatch" | "intervals" | "countdown"
   >(screen ?? "stopwatch");
 
-  const [selectedActivity, setSelectedActivity] = useState<Activity>("walking");
+  const [selectedActivity, setSelectedActivity] = useState<Activity>("other");
 
   const isStopwatch = selectedScreen === "stopwatch";
   const isIntervals = selectedScreen === "intervals";
@@ -75,8 +75,8 @@ export default function Timer() {
         </Pressable>
       </View>
 
-      {isStopwatch && <Stopwatch />}
-      {isIntervals && <IntervalTimer />}
+      {isStopwatch && <Stopwatch activity={selectedActivity} />}
+      {isIntervals && <IntervalTimer activity={selectedActivity} />}
       {isCountdown && <Countdown />}
     </View>
   );

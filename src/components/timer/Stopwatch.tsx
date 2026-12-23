@@ -9,9 +9,14 @@ import { FormattedTime } from "../ui/FormattedTime";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { ScreenContainer } from "../ui/ScreenContainer";
 import { Title } from "../ui/Title";
+import { Activity } from "./ActivitySelector";
 import { Clock } from "./Clock";
 
-export function Stopwatch() {
+type Props = {
+  activity: Activity;
+};
+
+export function Stopwatch({ activity }: Props) {
   const { setStopwatchHistory } = useTimerHistory();
   const [timer, setTimer] = useState<number>(0);
   const [timeStopped, setTimeStopped] = useState<boolean>(true);
@@ -37,6 +42,7 @@ export function Stopwatch() {
       id: Date.now().toString(),
       duration: timer,
       date: new Date().toISOString(),
+      activity,
     };
     setStopwatchHistory((prev) => [...prev, newRecord]);
     setTimer(0);

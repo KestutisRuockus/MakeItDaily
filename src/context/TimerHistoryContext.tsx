@@ -1,3 +1,4 @@
+import { Activity } from "@/components/timer/ActivitySelector";
 import { getStorageData, setStorageData } from "@/utils/storage";
 import React, { createContext, useEffect } from "react";
 
@@ -6,12 +7,14 @@ export type IntervalHistoryItem = {
   intervals: number[];
   overallTime: number;
   date: string;
+  activity: Activity;
 };
 
 export type StopwatchHistoryItem = {
   id: string;
   duration: number;
   date: string;
+  activity: Activity;
 };
 
 type TimerHistoryContextProps = {

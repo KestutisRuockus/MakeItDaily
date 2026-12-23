@@ -16,8 +16,6 @@ export default function IntervalsHistory() {
   const { intervalsHistory } = useTimerHistory();
   const router = useRouter();
 
-  console.log("intervalsHistory", intervalsHistory);
-
   return (
     <ScreenContainer>
       <View style={styles.content}>

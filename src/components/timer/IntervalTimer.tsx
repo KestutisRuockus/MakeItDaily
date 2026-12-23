@@ -7,8 +7,13 @@ import { FormattedTime } from "../ui/FormattedTime";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { ScreenContainer } from "../ui/ScreenContainer";
 import { Title } from "../ui/Title";
+import { Activity } from "./ActivitySelector";
 
-export function IntervalTimer() {
+type Props = {
+  activity: Activity;
+};
+
+export function IntervalTimer({ activity }: Props) {
   const { intervalsHistory, setIntervalsHistory } = useTimerHistory();
 
   const [timer, setTimer] = React.useState<number>(0);
@@ -44,6 +49,7 @@ export function IntervalTimer() {
           intervals: [...intervals],
           overallTime: overallTimeAtLastInterval,
           date: now.toISOString(),
+          activity,
         },
       ]);
     }
