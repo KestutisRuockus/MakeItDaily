@@ -1,6 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-
+import DailyGoals from "@/components/dashboard/DailyGoals";
 import { ScreenContainer } from "@/components/ui/ScreenContainer";
 import {
   BottomTabInset,
@@ -9,14 +7,14 @@ import {
   MaxContentWidth,
   Spacing,
 } from "@/constants/theme";
+import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   return (
     <ScreenContainer>
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.heroSection}>
-          <Text style={styles.title}>Make It Daily</Text>
-        </View>
+        <DailyGoals />
       </SafeAreaView>
     </ScreenContainer>
   );

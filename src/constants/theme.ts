@@ -27,6 +27,29 @@ export const ActivityColors = {
   other: "#999999",
 };
 
+export const GoalColors = {
+  steps: {
+    accent: "#4CAF79",
+    text: "#E5F4EB",
+    background: "#30463A",
+  },
+  activeTime: {
+    accent: "#70A9DD",
+    text: "#E8F2FA",
+    background: "#344653",
+  },
+  calories: {
+    accent: "#E99A45",
+    text: "#FAEBDD",
+    background: "#514033",
+  },
+  workouts: {
+    accent: "#B58A68",
+    text: "#F1E7DE",
+    background: "#49403A",
+  },
+};
+
 export type ThemeColor = keyof typeof Colors;
 
 export const Fonts = Platform.select({
