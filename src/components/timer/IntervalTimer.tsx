@@ -1,6 +1,5 @@
 import { Colors, Spacing } from "@/constants/theme";
 import { useTimerHistory } from "@/context/TimerHistoryContext";
-import { router } from "expo-router";
 import React, { useEffect, useRef } from "react";
 import { Animated, ScrollViewInstance, StyleSheet, View } from "react-native";
 import { FormattedTime } from "../ui/FormattedTime";
@@ -14,7 +13,7 @@ type Props = {
 };
 
 export function IntervalTimer({ activity }: Props) {
-  const { intervalsHistory, setIntervalsHistory } = useTimerHistory();
+  const { setIntervalsHistory } = useTimerHistory();
 
   const [timer, setTimer] = React.useState<number>(0);
   const [timerStarted, setTimerStarted] = React.useState<boolean>(false);
@@ -87,12 +86,6 @@ export function IntervalTimer({ activity }: Props) {
     ]).start();
   };
 
-  const openIntervalsHistory = () => {
-    router.push({
-      pathname: "/intervals-history",
-    });
-  };
-
   return (
     <ScreenContainer>
       <Title>Intervals</Title>
@@ -120,13 +113,6 @@ export function IntervalTimer({ activity }: Props) {
         )}
       </Animated.ScrollView>
 
-      {intervalsHistory.length > 0 && (
-        <PrimaryButton
-          text={`Intervals History (${intervalsHistory.length})`}
-          onPress={openIntervalsHistory}
-          style={styles.openHistoryBtn}
-        />
-      )}
       <View style={styles.timerContainer}>
         <Title>Timer</Title>
         <FormattedTime label={"Interval : "} time={timer} />
@@ -161,7 +147,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: Spacing.two,
     gap: Spacing.two,
-    maxHeight: "25%",
+    maxHeight: "31%",
     width: "100%",
     borderTopWidth: 1,
     borderColor: Colors.border,
@@ -177,11 +163,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingTop: Spacing.two,
     paddingBottom: Spacing.six,
-  },
-  openHistoryBtn: {
-    position: "absolute",
-    bottom: "28%",
-    right: "3%",
   },
   centerBtns: {
     justifyContent: "center",

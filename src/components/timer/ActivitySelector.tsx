@@ -1,7 +1,7 @@
 import { activities } from "@/constants/activities";
 import { Colors, Spacing } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export type Activity = "walking" | "running" | "cycling" | "swimming" | "other";
@@ -26,6 +26,12 @@ export default function ActivitySelector({
   const iconBackgroundColor = activity
     ? `${activity.color}30`
     : Colors.background;
+
+  useEffect(() => {
+    if (disabled) {
+      setIsOpen(false);
+    }
+  }, [disabled]);
 
   return (
     <View style={styles.container}>
