@@ -1,6 +1,6 @@
 import { GoalColors } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 type Goal = "steps" | "activeTime" | "calories" | "workouts";
 
@@ -9,6 +9,7 @@ export type DailyGoal = {
   label: string;
   target: number;
   current: number;
+  dailyGoalsLoading: boolean;
 };
 
 export default function DailyGaolCard({
@@ -16,6 +17,7 @@ export default function DailyGaolCard({
   label,
   target,
   current,
+  dailyGoalsLoading,
 }: DailyGoal) {
   const color = GoalColors[goal];
   const isCompleted = current >= target;
@@ -41,16 +43,20 @@ export default function DailyGaolCard({
           <Ionicons name="checkmark-circle" size={24} color={color.accent} />
         )}
       </View>
-      <Text
-        style={[
-          styles.body,
-          {
-            color: isCompleted ? color.accent : color.text,
-          },
-        ]}
-      >
-        {current}/{target}
-      </Text>
+      {dailyGoalsLoading ? (
+        <ActivityIndicator />
+      ) : (
+        <Text
+          style={[
+            styles.body,
+            {
+              color: isCompleted ? color.accent : color.text,
+            },
+          ]}
+        >
+          {current}/{target}
+        </Text>
+      )}
     </View>
   );
 }

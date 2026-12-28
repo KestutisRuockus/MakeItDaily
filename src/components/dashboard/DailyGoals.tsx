@@ -1,20 +1,36 @@
+import { DEFAULT_DAILY_GOALS, Goal } from "@/constants/dailyGoals";
 import { Colors, Spacing } from "@/constants/theme";
 import { StyleSheet, View } from "react-native";
 import { ScreenContainer } from "../ui/ScreenContainer";
 import DailyGoalCard, { DailyGoal } from "./DailyGoalCard";
 
-const dailyGoalsSummary: DailyGoal[] = [
-  { goal: "steps", label: "Steps", target: 8000, current: 4000 },
-  { goal: "activeTime", label: "Active time", target: 30, current: 10 },
-  { goal: "calories", label: "Calories", target: 300, current: 70 },
-  { goal: "workouts", label: "Workouts", target: 1, current: 0 },
-];
+type Props = {
+  dailyGoals: typeof DEFAULT_DAILY_GOALS;
+  dailyGoalsLoading: boolean;
+};
 
-const isAllGoalsCompleted = dailyGoalsSummary.every(
-  (goal) => goal.current >= goal.target,
-);
+const goalLabels: Record<Goal, string> = {
+  steps: "Steps",
+  activeTime: "Active time",
+  calories: "Calories",
+  workouts: "Workouts",
+};
 
-export default function DailyGoals() {
+export default function DailyGoals({ dailyGoals, dailyGoalsLoading }: Props) {
+  const dailyGoalsSummary: DailyGoal[] = (
+    Object.keys(dailyGoals) as Goal[]
+  ).map((goal) => ({
+    goal,
+    label: goalLabels[goal],
+    target: dailyGoals[goal],
+    current: 0,
+    dailyGoalsLoading,
+  }));
+
+  const isAllGoalsCompleted = dailyGoalsSummary.every(
+    (goal) => goal.current >= goal.target,
+  );
+
   return (
     <ScreenContainer>
       <View
