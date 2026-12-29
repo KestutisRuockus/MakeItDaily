@@ -10,6 +10,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import Toast from "react-native-toast-message";
 import { Title } from "../ui/Title";
 
 type Props = {
@@ -57,9 +58,24 @@ export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
     if (Object.values(newErrors).some(Boolean)) {
       return;
     }
-    await setStorageData(DAILY_GOALS_KEY, newDailyGoalsValues);
-    onSave(newDailyGoalsValues);
-    onClose();
+
+    try {
+      await setStorageData(DAILY_GOALS_KEY, newDailyGoalsValues);
+
+      onSave(newDailyGoalsValues);
+      onClose();
+
+      Toast.show({
+        type: "success",
+        text1: "Daily goals saved!",
+      });
+    } catch (error) {
+      Toast.show({
+        type: "error",
+        text1: "Something went wrong",
+        text2: "Could not save daily goals.",
+      });
+    }
   };
 
   return (
