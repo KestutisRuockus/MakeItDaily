@@ -1,22 +1,24 @@
-import { DEFAULT_DAILY_GOALS } from "@/constants/dailyGoals";
+import { DAILY_GOALS_KEY, DEFAULT_DAILY_GOALS } from "@/constants/dailyGoals";
 import { Colors, Spacing } from "@/constants/theme";
+import { setStorageData } from "@/utils/storage";
 import { useState } from "react";
 import {
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { Title } from "../ui/Title";
 
 type Props = {
   dailyGoals: typeof DEFAULT_DAILY_GOALS;
   onClose: () => void;
+  onSave: (newGoals: typeof DEFAULT_DAILY_GOALS) => void;
 };
 
-export default function DailyGoalsForm({ dailyGoals, onClose }: Props) {
+export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
   const [stepsGoal, setStepsGoal] = useState(String(dailyGoals.steps ?? 0));
   const [activeTimeGoal, setActiveTimeGoal] = useState(
     String(dailyGoals.activeTime ?? 0),
@@ -27,10 +29,43 @@ export default function DailyGoalsForm({ dailyGoals, onClose }: Props) {
   const [workoutsGoal, setWorkoutsGoal] = useState(
     String(dailyGoals.workouts ?? 0),
   );
+
+  const [errors, setErrors] = useState({
+    steps: false,
+    activeTime: false,
+    calories: false,
+  });
+
+  const saveDailyGoalsValues = async () => {
+    setErrors({ steps: false, activeTime: false, calories: false });
+
+    const newDailyGoalsValues: typeof DEFAULT_DAILY_GOALS = {
+      steps: Number(stepsGoal),
+      activeTime: Number(activeTimeGoal),
+      calories: Number(caloriesGoal),
+      workouts: Number(workoutsGoal),
+    };
+
+    const newErrors = {
+      steps: newDailyGoalsValues.steps === 0,
+      activeTime: newDailyGoalsValues.activeTime === 0,
+      calories: newDailyGoalsValues.calories === 0,
+    };
+
+    setErrors(newErrors);
+
+    if (Object.values(newErrors).some(Boolean)) {
+      return;
+    }
+    await setStorageData(DAILY_GOALS_KEY, newDailyGoalsValues);
+    onSave(newDailyGoalsValues);
+    onClose();
+  };
+
   return (
     <ScrollView style={styles.container}>
       <Title>MANAGE YOUR DAILY GOALS!</Title>
-      <View style={styles.inputContainer}>
+      <View style={[styles.inputContainer, errors.steps && styles.inputError]}>
         <Text style={styles.label}>
           {stepsGoal === String(dailyGoals.steps) || stepsGoal === ""
             ? "Steps"
@@ -45,7 +80,9 @@ export default function DailyGoalsForm({ dailyGoals, onClose }: Props) {
           style={styles.input}
         />
       </View>
-      <View style={styles.inputContainer}>
+      <View
+        style={[styles.inputContainer, errors.activeTime && styles.inputError]}
+      >
         <Text style={styles.label}>
           {activeTimeGoal === String(dailyGoals.activeTime) ||
           activeTimeGoal === ""
@@ -61,7 +98,9 @@ export default function DailyGoalsForm({ dailyGoals, onClose }: Props) {
           style={styles.input}
         />
       </View>
-      <View style={styles.inputContainer}>
+      <View
+        style={[styles.inputContainer, errors.calories && styles.inputError]}
+      >
         <Text style={styles.label}>
           {caloriesGoal === String(dailyGoals.calories) || caloriesGoal === ""
             ? "Calories"
@@ -97,7 +136,7 @@ export default function DailyGoalsForm({ dailyGoals, onClose }: Props) {
             Cancel
           </Text>
         </Pressable>
-        <Pressable style={styles.button}>
+        <Pressable onPress={saveDailyGoalsValues} style={styles.button}>
           <Text
             style={[styles.buttonText, { backgroundColor: Colors.success }]}
           >
@@ -131,6 +170,9 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
     padding: 14,
     fontSize: 16,
+  },
+  inputError: {
+    borderColor: Colors.error,
   },
   label: {
     position: "absolute",

@@ -35,6 +35,7 @@ export default function HomeScreen() {
         <DailyGoals
           dailyGoals={dailyGoals}
           dailyGoalsLoading={dailyGoalsLoading}
+          onSave={setDailyGoals}
         />
       </SafeAreaView>
     </ScreenContainer>

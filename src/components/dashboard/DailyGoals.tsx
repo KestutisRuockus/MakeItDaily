@@ -17,6 +17,7 @@ import DailyGoalsForm from "./DailyGoalsForm";
 type Props = {
   dailyGoals: typeof DEFAULT_DAILY_GOALS;
   dailyGoalsLoading: boolean;
+  onSave: (newGoals: typeof DEFAULT_DAILY_GOALS) => void;
 };
 
 const goalLabels: Record<Goal, string> = {
@@ -26,12 +27,15 @@ const goalLabels: Record<Goal, string> = {
   workouts: "Workouts",
 };
 
-export default function DailyGoals({ dailyGoals, dailyGoalsLoading }: Props) {
+export default function DailyGoals({
+  dailyGoals,
+  dailyGoalsLoading,
+  onSave,
+}: Props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen);
-    console.log("goasl: ", dailyGoals);
   };
 
   const dailyGoalsSummary: DailyGoal[] = (
@@ -78,7 +82,11 @@ export default function DailyGoals({ dailyGoals, dailyGoalsLoading }: Props) {
       >
         <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <View style={styles.modalBackground}>
-            <DailyGoalsForm dailyGoals={dailyGoals} onClose={toggleModal} />
+            <DailyGoalsForm
+              dailyGoals={dailyGoals}
+              onClose={toggleModal}
+              onSave={onSave}
+            />
           </View>
         </KeyboardAvoidingView>
       </Modal>
