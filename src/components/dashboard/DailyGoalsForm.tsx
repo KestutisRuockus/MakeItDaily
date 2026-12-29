@@ -59,6 +59,16 @@ export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
       return;
     }
 
+    if (JSON.stringify(dailyGoals) === JSON.stringify(newDailyGoalsValues)) {
+      onClose();
+      Toast.show({
+        type: "info",
+        text1: "No changes saved",
+        text2: "Your daily goals are already up to date.",
+      });
+      return;
+    }
+
     try {
       await setStorageData(DAILY_GOALS_KEY, newDailyGoalsValues);
 
@@ -78,10 +88,24 @@ export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
     }
   };
 
+  const handleNumericInput = (
+    value: string,
+    setter: React.Dispatch<React.SetStateAction<string>>,
+  ) => {
+    if (/^[0-9]*$/.test(value)) {
+      setter(value);
+    }
+  };
+
   return (
     <ScrollView style={styles.container}>
       <Title>MANAGE YOUR DAILY GOALS!</Title>
-      <View style={[styles.inputContainer, errors.steps && styles.inputError]}>
+      <View
+        style={[
+          styles.inputContainer,
+          errors.steps && styles.inputErrorBorders,
+        ]}
+      >
         <Text style={styles.label}>
           {stepsGoal === String(dailyGoals.steps) || stepsGoal === ""
             ? "Steps"
@@ -90,14 +114,27 @@ export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
 
         <TextInput
           value={stepsGoal}
-          onChangeText={setStepsGoal}
+          onChangeText={(value) => handleNumericInput(value, setStepsGoal)}
+          onBlur={() => {
+            if (stepsGoal === "") {
+              setStepsGoal("0");
+            }
+          }}
           keyboardType="numeric"
           maxLength={6}
           style={styles.input}
         />
       </View>
+      {errors.steps && (
+        <Text style={styles.inputErrorMessage}>
+          Steps goal must be greater than 0
+        </Text>
+      )}
       <View
-        style={[styles.inputContainer, errors.activeTime && styles.inputError]}
+        style={[
+          styles.inputContainer,
+          errors.activeTime && styles.inputErrorBorders,
+        ]}
       >
         <Text style={styles.label}>
           {activeTimeGoal === String(dailyGoals.activeTime) ||
@@ -108,14 +145,27 @@ export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
 
         <TextInput
           value={activeTimeGoal}
-          onChangeText={setActiveTimeGoal}
+          onChangeText={(value) => handleNumericInput(value, setActiveTimeGoal)}
+          onBlur={() => {
+            if (activeTimeGoal === "") {
+              setActiveTimeGoal("0");
+            }
+          }}
           keyboardType="numeric"
           maxLength={6}
           style={styles.input}
         />
       </View>
+      {errors.activeTime && (
+        <Text style={styles.inputErrorMessage}>
+          Active time goal must be greater than 0
+        </Text>
+      )}
       <View
-        style={[styles.inputContainer, errors.calories && styles.inputError]}
+        style={[
+          styles.inputContainer,
+          errors.calories && styles.inputErrorBorders,
+        ]}
       >
         <Text style={styles.label}>
           {caloriesGoal === String(dailyGoals.calories) || caloriesGoal === ""
@@ -125,12 +175,22 @@ export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
 
         <TextInput
           value={caloriesGoal}
-          onChangeText={setCaloriesGoal}
+          onChangeText={(value) => handleNumericInput(value, setCaloriesGoal)}
+          onBlur={() => {
+            if (caloriesGoal === "") {
+              setCaloriesGoal("0");
+            }
+          }}
           keyboardType="numeric"
           maxLength={6}
           style={styles.input}
         />
       </View>
+      {errors.calories && (
+        <Text style={styles.inputErrorMessage}>
+          Calories goal must be greater than 0
+        </Text>
+      )}
       <View style={styles.inputContainer}>
         <Text style={styles.label}>
           {workoutsGoal === String(dailyGoals.workouts) || workoutsGoal === ""
@@ -140,7 +200,12 @@ export default function DailyGoalsForm({ dailyGoals, onClose, onSave }: Props) {
 
         <TextInput
           value={workoutsGoal}
-          onChangeText={setWorkoutsGoal}
+          onChangeText={(value) => handleNumericInput(value, setWorkoutsGoal)}
+          onBlur={() => {
+            if (workoutsGoal === "") {
+              setWorkoutsGoal("0");
+            }
+          }}
           keyboardType="numeric"
           maxLength={6}
           style={styles.input}
@@ -187,7 +252,12 @@ const styles = StyleSheet.create({
     padding: 14,
     fontSize: 16,
   },
-  inputError: {
+  inputErrorMessage: {
+    fontSize: 12,
+    color: Colors.error,
+    marginTop: 4,
+  },
+  inputErrorBorders: {
     borderColor: Colors.error,
   },
   label: {

@@ -35,7 +35,7 @@ export default function RootLayout() {
           }}
         />
       </Stack>
-      <Toast />
+      <Toast position="top" topOffset={60} />
     </IntervalsHistoryProvider>
   );
 }
