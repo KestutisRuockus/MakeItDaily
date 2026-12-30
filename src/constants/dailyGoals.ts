@@ -22,7 +22,7 @@ const today = new Date().toLocaleDateString("lt-LT");
 
 export const RESET_DAILY_PROGRESS: CurrentDayProgres = {
   date: today,
-  steps: 6000,
+  steps: 0,
   activeTime: 0,
   calories: 0,
   workouts: 0,

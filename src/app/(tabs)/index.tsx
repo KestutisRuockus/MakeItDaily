@@ -13,15 +13,16 @@ import {
   MaxContentWidth,
   Spacing,
 } from "@/constants/theme";
-import { getStorageData } from "@/utils/storage";
-import { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
+import { getStorageData, setStorageData } from "@/utils/storage";
+import { useEffect, useRef, useState } from "react";
+import { Pressable, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const [dailyGoals, setDailyGoals] = useState(DEFAULT_DAILY_GOALS);
   const [currentProgress, setCurrentProgress] = useState(RESET_DAILY_PROGRESS);
   const [storageDataLoading, setStorageDataLoading] = useState(true);
+  const lastSavedProgress = useRef(RESET_DAILY_PROGRESS);
 
   useEffect(() => {
     async function loadDataFromStorage() {
@@ -33,13 +34,41 @@ export default function HomeScreen() {
       );
 
       setDailyGoals(savedGoals ?? DEFAULT_DAILY_GOALS);
-      setCurrentProgress(savedProgress ?? RESET_DAILY_PROGRESS);
-      console.log("progress data", currentProgress);
+      const progress = savedProgress ?? RESET_DAILY_PROGRESS;
+
+      lastSavedProgress.current = progress;
+      setCurrentProgress(progress);
       setStorageDataLoading(false);
     }
 
     loadDataFromStorage();
   }, []);
+
+  useEffect(() => {
+    if (!storageDataLoading) {
+      const isProgressMadeEnough =
+        currentProgress.steps - lastSavedProgress.current.steps >= 50 ||
+        currentProgress.activeTime - lastSavedProgress.current.activeTime >=
+          1 ||
+        currentProgress.calories - lastSavedProgress.current.calories >= 3;
+
+      if (isProgressMadeEnough) {
+        setStorageData(CURRENT_DAY_PROGRESS_KEY, currentProgress);
+        lastSavedProgress.current = currentProgress;
+      }
+    }
+  }, [currentProgress, storageDataLoading]);
+
+  const testCurrentProgressChange = () => {
+    setCurrentProgress((prev) => {
+      return {
+        ...prev,
+        steps: prev.steps + 10,
+        activeTime: prev.activeTime + 0.5,
+        calories: prev.calories + 1,
+      };
+    });
+  };
 
   return (
     <ScreenContainer>
@@ -50,6 +79,12 @@ export default function HomeScreen() {
           onSave={setDailyGoals}
           currentProgress={currentProgress}
         />
+        <Pressable
+          onPress={testCurrentProgressChange}
+          style={{ padding: 8, backgroundColor: "white" }}
+        >
+          <Text>display current progress in daily goal cards</Text>
+        </Pressable>
       </SafeAreaView>
     </ScreenContainer>
   );
