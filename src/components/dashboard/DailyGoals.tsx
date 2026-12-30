@@ -1,4 +1,8 @@
-import { DEFAULT_DAILY_GOALS, Goal } from "@/constants/dailyGoals";
+import {
+  DEFAULT_DAILY_GOALS,
+  Goal,
+  RESET_DAILY_PROGRESS,
+} from "@/constants/dailyGoals";
 import { Colors, Spacing } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
@@ -18,6 +22,7 @@ type Props = {
   dailyGoals: typeof DEFAULT_DAILY_GOALS;
   dailyGoalsLoading: boolean;
   onSave: (newGoals: typeof DEFAULT_DAILY_GOALS) => void;
+  currentProgress: typeof RESET_DAILY_PROGRESS;
 };
 
 const goalLabels: Record<Goal, string> = {
@@ -31,6 +36,7 @@ export default function DailyGoals({
   dailyGoals,
   dailyGoalsLoading,
   onSave,
+  currentProgress,
 }: Props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -44,12 +50,12 @@ export default function DailyGoals({
     goal,
     label: goalLabels[goal],
     target: dailyGoals[goal],
-    current: 0,
+    current: currentProgress[goal],
     dailyGoalsLoading,
   }));
 
   const isAllGoalsCompleted = dailyGoalsSummary.every(
-    (goal) => goal.current >= goal.target,
+    (goal) => Number(goal.current) >= goal.target,
   );
 
   return (

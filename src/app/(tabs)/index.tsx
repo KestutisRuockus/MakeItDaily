@@ -1,6 +1,11 @@
 import DailyGoals from "@/components/dashboard/DailyGoals";
 import { ScreenContainer } from "@/components/ui/ScreenContainer";
-import { DAILY_GOALS_KEY, DEFAULT_DAILY_GOALS } from "@/constants/dailyGoals";
+import {
+  CURRENT_DAY_PROGRESS_KEY,
+  DAILY_GOALS_KEY,
+  DEFAULT_DAILY_GOALS,
+  RESET_DAILY_PROGRESS,
+} from "@/constants/dailyGoals";
 import {
   BottomTabInset,
   Colors,
@@ -15,18 +20,25 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const [dailyGoals, setDailyGoals] = useState(DEFAULT_DAILY_GOALS);
-  const [dailyGoalsLoading, setDailyGoalsLoading] = useState(true);
+  const [currentProgress, setCurrentProgress] = useState(RESET_DAILY_PROGRESS);
+  const [storageDataLoading, setStorageDataLoading] = useState(true);
 
   useEffect(() => {
-    async function loadGoals() {
+    async function loadDataFromStorage() {
       const savedGoals =
         await getStorageData<typeof DEFAULT_DAILY_GOALS>(DAILY_GOALS_KEY);
 
+      const savedProgress = await getStorageData<typeof RESET_DAILY_PROGRESS>(
+        CURRENT_DAY_PROGRESS_KEY,
+      );
+
       setDailyGoals(savedGoals ?? DEFAULT_DAILY_GOALS);
-      setDailyGoalsLoading(false);
+      setCurrentProgress(savedProgress ?? RESET_DAILY_PROGRESS);
+      console.log("progress data", currentProgress);
+      setStorageDataLoading(false);
     }
 
-    loadGoals();
+    loadDataFromStorage();
   }, []);
 
   return (
@@ -34,8 +46,9 @@ export default function HomeScreen() {
       <SafeAreaView style={styles.safeArea}>
         <DailyGoals
           dailyGoals={dailyGoals}
-          dailyGoalsLoading={dailyGoalsLoading}
+          dailyGoalsLoading={storageDataLoading}
           onSave={setDailyGoals}
+          currentProgress={currentProgress}
         />
       </SafeAreaView>
     </ScreenContainer>
