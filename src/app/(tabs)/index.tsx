@@ -14,6 +14,7 @@ import {
   Spacing,
 } from "@/constants/theme";
 import { getStorageData, setStorageData } from "@/utils/storage";
+import { Pedometer } from "expo-sensors";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -23,6 +24,8 @@ export default function HomeScreen() {
   const [currentProgress, setCurrentProgress] = useState(RESET_DAILY_PROGRESS);
   const [storageDataLoading, setStorageDataLoading] = useState(true);
   const lastSavedProgress = useRef(RESET_DAILY_PROGRESS);
+  const initialSensorSteps = useRef<number | null>(null);
+  const stepsBeforeSensor = useRef(0);
 
   useEffect(() => {
     async function loadDataFromStorage() {
@@ -35,6 +38,7 @@ export default function HomeScreen() {
 
       setDailyGoals(savedGoals ?? DEFAULT_DAILY_GOALS);
       const progress = savedProgress ?? RESET_DAILY_PROGRESS;
+      stepsBeforeSensor.current = progress.steps;
 
       lastSavedProgress.current = progress;
       setCurrentProgress(progress);
@@ -47,7 +51,7 @@ export default function HomeScreen() {
   useEffect(() => {
     if (!storageDataLoading) {
       const isProgressMadeEnough =
-        currentProgress.steps - lastSavedProgress.current.steps >= 50 ||
+        currentProgress.steps - lastSavedProgress.current.steps >= 25 ||
         currentProgress.activeTime - lastSavedProgress.current.activeTime >=
           1 ||
         currentProgress.calories - lastSavedProgress.current.calories >= 3;
@@ -58,6 +62,34 @@ export default function HomeScreen() {
       }
     }
   }, [currentProgress, storageDataLoading]);
+
+  useEffect(() => {
+    if (storageDataLoading) return;
+
+    let subscription: ReturnType<typeof Pedometer.watchStepCount> | null = null;
+
+    function startPedometer() {
+      subscription = Pedometer.watchStepCount((result) => {
+        if (initialSensorSteps.current === null) {
+          initialSensorSteps.current = result.steps;
+          return;
+        }
+
+        const stepsSinceStart = result.steps - initialSensorSteps.current;
+
+        setCurrentProgress((prev) => ({
+          ...prev,
+          steps: stepsBeforeSensor.current + stepsSinceStart,
+        }));
+
+        console.log("Calculated:", stepsBeforeSensor.current + stepsSinceStart);
+      });
+    }
+
+    startPedometer();
+
+    return () => subscription?.remove();
+  }, [storageDataLoading]);
 
   const testCurrentProgressChange = () => {
     setCurrentProgress((prev) => {
